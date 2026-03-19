@@ -97,7 +97,7 @@ def parse_j_values(j_values_str: str) -> List[float]:
                 j_values.append(float(num_str))
         except ValueError:
             continue
-            
+    j_values = sorted(j_values, reverse=True)
     return j_values
 
 
@@ -186,6 +186,52 @@ def parse_molecular_formula_to_dict(formula):
             formula_dict[element] = formula_dict.get(element, 0) + count
     
     return formula_dict
+
+def formula_dict_to_formula_str(ele_count: dict) -> str:
+    counts = {}
+    charge = 0
+
+    for key, val in ele_count.items():
+        if key == "+":
+            charge += int(val)
+        elif key == "-":
+            charge -= int(val)
+        else:
+            if int(val) > 0:
+                counts[key] = int(val)
+
+    # Hill order: C first, H second, then alphabetical
+    hill_order = []
+    if "C" in counts:
+        hill_order.append("C")
+        if "H" in counts:
+            hill_order.append("H")
+    elif "H" in counts:
+        hill_order.append("H")
+
+    remaining = sorted(k for k in counts if k not in ("C", "H"))
+    hill_order.extend(remaining)
+
+    formula_parts = []
+    for elem in hill_order:
+        n = counts[elem]
+        formula_parts.append(elem if n == 1 else f"{elem}{n}")
+
+    formula = "".join(formula_parts)
+
+    # Charge suffix: +3 / -2 / + / - / ""
+    if charge == 0:
+        charge_str = ""
+    elif charge == 1:
+        charge_str = "+"
+    elif charge == -1:
+        charge_str = "-"
+    elif charge > 1:
+        charge_str = f"+{charge}"
+    else:
+        charge_str = f"-{abs(charge)}"
+
+    return formula + charge_str
 
 def get_transformed_formula_token(value: Union[int, str]) -> str:
     pt = rdchem.GetPeriodicTable()

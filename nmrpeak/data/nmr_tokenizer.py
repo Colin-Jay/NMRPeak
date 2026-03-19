@@ -499,19 +499,43 @@ class TokenizedNmrDataset(BaseWrapperDataset):
         
         return tokens
     
-    def tokenize_cnmr_peaks(self, c_nmr_peaks: List[Dict]) -> List[str]:
+    def sort_cnmr_peaks(self, peaks: List[Dict]) -> List[Dict]:
+        """Sort C-NMR peaks by delta (ppm) value"""
+        if not peaks:
+            return peaks
+        return sorted(peaks, key=lambda x: x.get('delta (ppm)', 0))
+    
+    def sort_hnmr_peaks(self, peaks: List[Dict]) -> List[Dict]:
+        """Sort H-NMR peaks by shift value (centroid or delta)"""
+        if not peaks:
+            return peaks
+        
+        def get_shift_value(peak):
+            if 'centroid' in peak:
+                return peak['centroid']
+            elif 'rangeMax' in peak and 'rangeMin' in peak:
+                return (peak['rangeMax'] + peak['rangeMin']) / 2
+            return 0
+        
+        return sorted(peaks, key=get_shift_value)
+    
+    def tokenize_cnmr_peaks(self, c_nmr_peaks: List[Dict], include_end_token: bool = True) -> List[str]:
         """Tokenize C-NMR peaks"""
         if not c_nmr_peaks:
             return []
-            
+        
+        # Ensure peaks are sorted by delta (ppm)
+        sorted_peaks = self.sort_cnmr_peaks(c_nmr_peaks)
+        
         tokens = []
-        for peak in c_nmr_peaks:
+        for peak in sorted_peaks:
             shift = peak['delta (ppm)']
             shift_token = self.get_cnmr_shift_token(shift)
             tokens.append(shift_token)
 
-        if self.use_spec_end_token:
+        if include_end_token:
             tokens.append("cnmr_end")
+        
         return tokens
     
     def tokenize_hnmr_peaks(self, h_nmr_peaks: List[Dict]) -> List[str]:
@@ -519,8 +543,10 @@ class TokenizedNmrDataset(BaseWrapperDataset):
         if not h_nmr_peaks:
             return []
             
+        sorted_peaks = self.sort_hnmr_peaks(h_nmr_peaks)
+        
         tokens = []
-        for peak in h_nmr_peaks:
+        for peak in sorted_peaks:
             peak_tokens = []
             
             # Handle shift tokens

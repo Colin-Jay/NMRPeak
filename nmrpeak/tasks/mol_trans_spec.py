@@ -17,33 +17,19 @@ from unicore.data import (
     SortDataset,
     TokenizeDataset,
     RightPadDataset2D,
-    RawLabelDataset,
-    RawArrayDataset,
     FromNumpyDataset,
 )
 from nmrpeak.data import (
     KeyDataset,
-    # BpeTokenDataset,
-    RandomSmilesDataset,
-    ConformerSampleDataset,
     DistanceDataset,
     EdgeTypeDataset,
-    RemoveHydrogenDataset,
-    AtomTypeDataset,
     NormalizeDataset,
     CroppingDataset,
     RightPadDatasetCoord,
     data_utils,
-    NmrDataset,
-    ParseFormulaDataset,
-    NmrTypeDataset,
     NormNmrDataset, 
     TokenizedNmrDataset,
-    NormNmrTypeDataset,
-    FormulaDataset,
-    SmilesTokenDataset,
 )
-from nmrpeak.data.tta_dataset import TTADataset
 from unicore.tasks import UnicoreTask, register_task
 
 # import sentencepiece as spm
