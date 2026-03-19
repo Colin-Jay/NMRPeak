@@ -510,8 +510,9 @@ bash scripts/eval_generation.sh NMRexp test 10 16 true true true true true 0.0 0
 
 ## ⚠️ Usage Restriction
 
-This repository and its associated data/models are strictly limited to **non-commercial use**.  
-For commercial licensing, please contact the authors.
+> ⚠️ This project is licensed under CC BY-NC-SA 4.0.  
+> It is strictly for **non-commercial use only**.  
+> Commercial use is prohibited without permission from the authors.
 
 ## 📜 Citation
 
