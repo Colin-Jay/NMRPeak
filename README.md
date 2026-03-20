@@ -9,7 +9,7 @@ Fanjie Xu, Jinyuan Hu, Jingxiang Zou, Junjie Wang, Boying Huang, Zhifeng Gao, Xi
 
 [![NMRPeak](https://img.shields.io/badge/NMRPeak-v1.0-4A90D9?style=flat-square&logo=molecule&logoColor=white)](https://github.com/你的仓库链接)
 [![arXiv](https://img.shields.io/badge/arXiv-2602.08752-b31b1b?style=flat-square&logo=arxiv)](https://arxiv.org/abs/2602.08752)
-[![Zenodo](https://img.shields.io/badge/Data%20%26%20Weights-Zenodo-024d7c?style=flat-square&logo=zenodo)](https://zenodo.org/records/19098286)
+[![Zenodo](https://img.shields.io/badge/Data%20%26%20Weights-Zenodo-024d7c?style=flat-square&logo=zenodo)](https://zenodo.org/records/19122815)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 
@@ -37,7 +37,7 @@ This is the **official code repository** for *NMRPeak: a ready-to-use intelligen
 
 | Date | Update |
 |------|--------|
-| 🟢 **2026.03.12** | Dataset and trained weights released on [Zenodo](https://zenodo.org/records/19098286) |
+| 🟢 **2026.03.12** | Dataset and trained weights released on [Zenodo](https://zenodo.org/records/19122815) |
 | 📄 **2026.02.09** | Paper published on [arXiv](https://arxiv.org/abs/2602.08752) |
 
 ---
@@ -80,9 +80,10 @@ cd NMRPeak
 All datasets and trained model weights are available on Zenodo:
 
 ```
-https://zenodo.org/records/19098286
+https://zenodo.org/records/19122815
 ```
 
+*(**Tip:** Please ensure you are viewing and downloading the latest version on Zenodo, as updates will generate a new record URL.)*
 
 ## 📁 Repository Structure
 After downloading, organize the directory as follows:
