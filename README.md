@@ -7,11 +7,11 @@
 
 Fanjie Xu, Jinyuan Hu, Jingxiang Zou, Junjie Wang, Boying Huang, Zhifeng Gao, Xiaohong Ji*, Weinan E, Zhong-Qun Tian, Fujie Tang*, Jun Cheng* (* indicates corresponding authors)
 
-[![NMRPeak](https://img.shields.io/badge/NMRPeak-v1.0-4A90D9?style=flat-square&logo=molecule&logoColor=white)](https://github.com/你的仓库链接)
+
 [![arXiv](https://img.shields.io/badge/arXiv-2602.08752-b31b1b?style=flat-square&logo=arxiv)](https://arxiv.org/abs/2602.08752)
 [![Zenodo](https://img.shields.io/badge/Data%20%26%20Weights-Zenodo-024d7c?style=flat-square&logo=zenodo)](https://zenodo.org/records/19122815)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green?style=flat-square)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![Web App](https://img.shields.io/badge/Web%20App-NMRPeak-orange?style=flat-square)](https://ai4ec.ac.cn/apps/nmrpeak)
 
 </div>
 
@@ -34,6 +34,9 @@ This is the **official code repository** for *NMRPeak: a ready-to-use intelligen
 ---
 
 ## 🗞️ News
+
+> ⚠️ **Note**
+> Please note that the Zenodo records may be updated. Make sure to check the latest version.
 
 | Date | Update |
 |------|--------|
