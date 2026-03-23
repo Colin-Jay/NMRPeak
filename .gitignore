@@ -11,8 +11,10 @@ __pycache__/
 results/
 data/*
 weights/*
-test.ipynb
-user_input_pipeline.ipynb
+*.ipynb
+!demo_generation.ipynb
+!demo_prediction.ipynb
+!demo_retrieval.ipynb
 
 # Distribution / packaging
 .Python
