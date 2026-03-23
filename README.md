@@ -40,7 +40,8 @@ This is the **official code repository** for *NMRPeak: a ready-to-use intelligen
 
 | Date | Update |
 |------|--------|
-| 🟢 **2026.03.12** | Dataset and trained weights released on [Zenodo](https://zenodo.org/records/19122815) |
+| 🏷️ **2026.03.19** | Code has been released on [GitHub](https://github.com/Colin-Jay/NMRPeak) |
+| 🎞️ **2026.03.12** | Dataset and trained weights released on [Zenodo](https://zenodo.org/records/19122815) |
 | 📄 **2026.02.09** | Paper published on [arXiv](https://arxiv.org/abs/2602.08752) |
 
 ---
