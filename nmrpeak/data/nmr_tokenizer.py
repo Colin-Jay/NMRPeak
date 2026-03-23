@@ -519,7 +519,7 @@ class TokenizedNmrDataset(BaseWrapperDataset):
         
         return sorted(peaks, key=get_shift_value)
     
-    def tokenize_cnmr_peaks(self, c_nmr_peaks: List[Dict], include_end_token: bool = True) -> List[str]:
+    def tokenize_cnmr_peaks(self, c_nmr_peaks: List[Dict]) -> List[str]:
         """Tokenize C-NMR peaks"""
         if not c_nmr_peaks:
             return []
@@ -533,7 +533,7 @@ class TokenizedNmrDataset(BaseWrapperDataset):
             shift_token = self.get_cnmr_shift_token(shift)
             tokens.append(shift_token)
 
-        if include_end_token:
+        if self.use_spec_end_token:
             tokens.append("cnmr_end")
         
         return tokens
