@@ -103,9 +103,12 @@ def main():
     lmdb_path = f'{args.data_dir}/{args.dataset_name}/lmdb_dataset/{args.split}.lmdb'
     print(f"Loading dataset from {lmdb_path}...")
     lmdbdataset = LMDBDataset(lmdb_path)
-    dataset = NormNmrDataset(lmdbdataset, 
-                            use_cnmr=(args.nmr_type == 'C'), 
-                            use_hnmr=(args.nmr_type == 'H'))
+    if args.eval_flag:
+        dataset = NormNmrDataset(lmdbdataset, 
+                                use_cnmr=(args.nmr_type == 'C'), 
+                                use_hnmr=(args.nmr_type == 'H'))
+    else:
+        dataset = lmdbdataset
     
     sample = len(dataset)
     print(f"Dataset loaded: {sample} samples")
