@@ -15,6 +15,16 @@ weights/*
 !demo_generation.ipynb
 !demo_prediction.ipynb
 !demo_retrieval.ipynb
+scripts/*
+!scripts/eval_generation.sh
+!scripts/eval_prediction.sh
+!scripts/eval_retrieval.sh
+!scripts/example.sh
+!scripts/infer_mol_trans_spec.sh
+!scripts/infer_spec_trans_mol.sh
+!scripts/train_mol_trans_spec.sh
+!scripts/train_spec_mol_cl.sh
+!scripts/train_spec_trans_mol.sh
 
 # Distribution / packaging
 .Python

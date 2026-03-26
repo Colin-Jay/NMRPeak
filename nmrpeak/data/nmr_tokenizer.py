@@ -89,7 +89,7 @@ class NMRTokenizeDataset(BaseWrapperDataset):
         """Sort C-NMR peaks by delta (ppm) value"""
         if not peaks:
             return peaks
-        return sorted(peaks, key=lambda x: x.get('delta (ppm)', 0))
+        return sorted(peaks, key=lambda x: x.get('delta (ppm)', 0), reverse=True)
     
     def sort_hnmr_peaks(self, peaks: List[Dict]) -> List[Dict]:
         """Sort H-NMR peaks by shift value (centroid or delta)"""
@@ -103,7 +103,7 @@ class NMRTokenizeDataset(BaseWrapperDataset):
                 return (peak['rangeMax'] + peak['rangeMin']) / 2
             return 0
         
-        return sorted(peaks, key=get_shift_value)
+        return sorted(peaks, key=get_shift_value, reverse=True)
     
     def apply_shift_augmentation(self, peaks: List[Dict], is_cnmr: bool, global_shift: bool = False) -> List[Dict]:
         """Apply shift augmentation to peaks"""
@@ -503,7 +503,7 @@ class TokenizedNmrDataset(BaseWrapperDataset):
         """Sort C-NMR peaks by delta (ppm) value"""
         if not peaks:
             return peaks
-        return sorted(peaks, key=lambda x: x.get('delta (ppm)', 0))
+        return sorted(peaks, key=lambda x: x.get('delta (ppm)', 0), reverse=True)
     
     def sort_hnmr_peaks(self, peaks: List[Dict]) -> List[Dict]:
         """Sort H-NMR peaks by shift value (centroid or delta)"""
@@ -517,7 +517,7 @@ class TokenizedNmrDataset(BaseWrapperDataset):
                 return (peak['rangeMax'] + peak['rangeMin']) / 2
             return 0
         
-        return sorted(peaks, key=get_shift_value)
+        return sorted(peaks, key=get_shift_value, reverse=True)
     
     def tokenize_cnmr_peaks(self, c_nmr_peaks: List[Dict]) -> List[str]:
         """Tokenize C-NMR peaks"""
