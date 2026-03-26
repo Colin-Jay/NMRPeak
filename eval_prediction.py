@@ -34,8 +34,8 @@ def parse_args():
     # Prediction parameters
     parser.add_argument('--rerank', action='store_true', default=False,
                         help='Enable reranking')
-    
-
+    parser.add_argument('--eval_flag', action='store_true', default=False,
+                        help='Whether to perform evaluation')
     # Cache control
     parser.add_argument('--force_regenerate', action='store_true', default=False,
                         help='Force regenerate even if cache exists')
@@ -157,6 +157,9 @@ def main():
             }, f)
     
     # ==================== Evaluation ====================
+    if not args.eval_flag:
+        print("Evaluation flag not set. Skipping evaluation.")
+        return
     print("\nCalculating similarity metrics...")
     metrics = calculate_similarity_metrics(spec_list, all_pred_seqs, args.nmr_type)
     

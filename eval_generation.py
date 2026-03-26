@@ -58,6 +58,8 @@ def parse_args():
                         help='Beam size for evaluation')
     parser.add_argument('--batch_size', type=int, default=64,
                         help='Batch size for evaluation')
+    parser.add_argument('--eval_flag', action='store_true', default=False,
+                        help='Whether to perform evaluation')
     
     # Cache control
     parser.add_argument('--force_regenerate', action='store_true', default=False,
@@ -169,7 +171,9 @@ def main():
     )
     
     # ==================== Evaluation ====================
-    print("Evaluating results...")
+    if not args.eval_flag:
+        print("Evaluation flag not set. Skipping evaluation.")
+        return
     reranked_smiles_list = model_result
     reranked_smiles_list = [x for sub in reranked_smiles_list for x in sub]
     targets = smiles_list
