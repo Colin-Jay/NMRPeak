@@ -62,6 +62,7 @@ def nmrpeak_prediction(mol_conf=None, nmr_type='H', args=None, task=None, model=
             use_beam_search=False
         )
         pred_seqs_list.append(pred_seqs)
+        print(f'Finished batch nmrpeak_prediction {i+1} / {len(itr)}', end='\r')
     return pred_seqs_list
 
 def get_prediction_task(prediction_weight_paths, namespace_obj):

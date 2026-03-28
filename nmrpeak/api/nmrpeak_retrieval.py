@@ -58,6 +58,7 @@ def nmrpeak_retrieval_get_mol_conf_embedding(mol_conf=None, args=None, task=None
         mol_embeddings = model.mol_encoder(sample['mol_conf'])
         mol_embeddings = F.normalize(mol_embeddings[:, 0, :], dim=-1)
         mol_embs.append(mol_embeddings.detach().cpu())
+        print(f'Finished batch nmrpeak_retrieval_get_mol_conf_embedding {i+1} / {len(itr)}', end='\r')
     mol_embs = torch.cat(mol_embs, dim=0)
     return mol_embs
 
@@ -108,6 +109,7 @@ def nmrpeak_retrieval_get_spec_embedding(spec_list=None, args=None, task=None, m
         spec_embeddings = model.spec_encoder(sample['spec']['src_tokens'], padding_mask)
         spec_embeddings = F.normalize(spec_embeddings[0][:, 0, :], dim=-1)
         spec_embs.append(spec_embeddings.detach().cpu())
+        print(f'Finished batch nmrpeak_retrieval_get_spec_embedding {i+1} / {len(itr)}', end='\r')
     spec_embs = torch.cat(spec_embs, dim=0)
 
     return spec_embs

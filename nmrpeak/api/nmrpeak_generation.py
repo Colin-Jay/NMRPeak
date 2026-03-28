@@ -137,6 +137,7 @@ def nmrpeak_generation(spec_list=None, args=None, task=None, model=None):
             use_beam_search=True
         )
         pred_seqs_list.append(pred_seqs)
+        print(f'Finished batch nmrpeak_generation {i+1} / {len(itr)}', end='\r')
     return pred_seqs_list
 
 
