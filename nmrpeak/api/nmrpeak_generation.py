@@ -37,6 +37,7 @@ from nmrpeak.data import (
     FormulaDataset,
     SmilesTokenDataset,
 )
+from tqdm import tqdm
 
 def get_spec_dataset(spec_dataset, args, spec_encoder_dictionary):
 
@@ -127,7 +128,7 @@ def nmrpeak_generation(spec_list=None, args=None, task=None, model=None):
     ).next_epoch_itr(shuffle=False)
 
     pred_seqs_list = []
-    for i, sample in enumerate(itr):
+    for sample in tqdm(itr, desc='Processing batch', total=len(itr)):
         sample = utils.move_to_cuda(sample) if use_cuda else sample
         pred_seqs, scores, targets = model.generate_(
             sample, 
@@ -137,7 +138,6 @@ def nmrpeak_generation(spec_list=None, args=None, task=None, model=None):
             use_beam_search=True
         )
         pred_seqs_list.append(pred_seqs)
-        print(f'Finished batch nmrpeak_generation {i+1} / {len(itr)}', end='\r')
     return pred_seqs_list
 
 
@@ -374,7 +374,6 @@ from nmrpeak.api.nmrpeak_retrieval import convert_mol_to_embedding, convert_spec
 from nmrpeak.api.nmrpeak_retrieval import get_retrieval_config, api_nmrpeak_retrieval, RetrievalType, MoleculeInput, SpectrumInput
 from nmrpeak.api.nmrpeak_prediction import api_nmrpeak_prediction
 from itertools import islice
-from tqdm import tqdm
 
 import os
 import pickle

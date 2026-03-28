@@ -9,6 +9,7 @@ from unicore import checkpoint_utils, distributed_utils, options, utils
 import torch.nn.functional as F
 from unicore.data import Dictionary
 from pathlib import Path
+from tqdm import tqdm
 
 def nmrpeak_retrieval_get_mol_conf_embedding(mol_conf=None, args=None, task=None, model=None):
     # Load the molecule encoder dictionary
@@ -48,9 +49,7 @@ def nmrpeak_retrieval_get_mol_conf_embedding(mol_conf=None, args=None, task=None
     ).next_epoch_itr(shuffle=False)
 
     mol_embs = []
-
-    for i, sample in enumerate(itr):
-        print(f'Processing molecule batch {i+1} / {len(itr)}')
+    for sample in tqdm(itr, desc='Processing batch', total=len(itr)):
         sample = utils.move_to_cuda(sample) if use_cuda else sample
         if len(sample) == 0:
             print('Empty sample, skipping...')
@@ -58,7 +57,6 @@ def nmrpeak_retrieval_get_mol_conf_embedding(mol_conf=None, args=None, task=None
         mol_embeddings = model.mol_encoder(sample['mol_conf'])
         mol_embeddings = F.normalize(mol_embeddings[:, 0, :], dim=-1)
         mol_embs.append(mol_embeddings.detach().cpu())
-        print(f'Finished batch nmrpeak_retrieval_get_mol_conf_embedding {i+1} / {len(itr)}', end='\r')
     mol_embs = torch.cat(mol_embs, dim=0)
     return mol_embs
 
@@ -100,8 +98,7 @@ def nmrpeak_retrieval_get_spec_embedding(spec_list=None, args=None, task=None, m
     ).next_epoch_itr(shuffle=False)
 
     spec_embs = []
-    for i, sample in enumerate(itr):
-        print(f'Processing spec batch {i+1} / {len(itr)}')
+    for sample in tqdm(itr, desc='Processing batch', total=len(itr)):
         sample = utils.move_to_cuda(sample) if use_cuda else sample
         if len(sample) == 0:
             continue
@@ -109,7 +106,6 @@ def nmrpeak_retrieval_get_spec_embedding(spec_list=None, args=None, task=None, m
         spec_embeddings = model.spec_encoder(sample['spec']['src_tokens'], padding_mask)
         spec_embeddings = F.normalize(spec_embeddings[0][:, 0, :], dim=-1)
         spec_embs.append(spec_embeddings.detach().cpu())
-        print(f'Finished batch nmrpeak_retrieval_get_spec_embedding {i+1} / {len(itr)}', end='\r')
     spec_embs = torch.cat(spec_embs, dim=0)
 
     return spec_embs
@@ -387,7 +383,6 @@ import numpy as np
 from multiprocessing import Pool, Array
 from typing import List
 import os
-from tqdm import tqdm
 
 def compute_rule_based_similarity(query_specs: List,
                                         db_specs: List,

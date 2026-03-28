@@ -9,6 +9,7 @@ from unicore.data import Dictionary
 import numpy as np
 import os
 from pathlib import Path
+from tqdm import tqdm
 
 def nmrpeak_prediction(mol_conf=None, nmr_type='H', args=None, task=None, model=None):
     mol_encoder_dictionary = Dictionary.load(os.path.join(args.dict_path, 'uni-mol/mol_dict.txt'))
@@ -52,7 +53,7 @@ def nmrpeak_prediction(mol_conf=None, nmr_type='H', args=None, task=None, model=
         max_len = 160
 
     pred_seqs_list = []
-    for i, sample in enumerate(itr):
+    for sample in tqdm(itr, desc='Processing batch', total=len(itr)):
         sample = utils.move_to_cuda(sample) if use_cuda else sample
         pred_seqs, scores, targets = model.generate_(
             sample, 
@@ -62,7 +63,6 @@ def nmrpeak_prediction(mol_conf=None, nmr_type='H', args=None, task=None, model=
             use_beam_search=False
         )
         pred_seqs_list.append(pred_seqs)
-        print(f'Finished batch nmrpeak_prediction {i+1} / {len(itr)}', end='\r')
     return pred_seqs_list
 
 def get_prediction_task(prediction_weight_paths, namespace_obj):
